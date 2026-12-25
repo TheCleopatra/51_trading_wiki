@@ -1,0 +1,17 @@
+{
+  "name": "tf-trading-wiki",
+  "private": true,
+  "type": "module",
+  "description": "CL 的交易百科 · Markdown + VitePress 静态站（双链 / 反向链接 / 中文搜索）",
+  "scripts": {
+    "codes": "node scripts/codes.mjs",
+    "dev": "vitepress dev --port 5188",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 5189"
+  },
+  "devDependencies": {
+    "mermaid": "^11.17.2",
+    "vitepress": "^1.6.3",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  }
+}

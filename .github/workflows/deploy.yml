@@ -1,0 +1,45 @@
+name: deploy-pages
+
+# CL 的交易百科 → GitHub Pages
+# 触发：push 到 main（含手动执行）。站点地址：https://<user>.github.io/51_trading_wiki/
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      # base 必须等于 /仓库名/，否则整站 CSS/JS 404
+      - run: npm run build
+        env:
+          WIKI_BASE: /51_trading_wiki/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
