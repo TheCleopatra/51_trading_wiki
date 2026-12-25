@@ -7,7 +7,7 @@ const index = buildIndex()
 
 export default withMermaid(defineConfig({
   lang: 'zh-CN',
-  title: 'CL 的交易百科',
+  title: '凯撒法典',
   description: '交易概念、规则与工作类型的可互链条目',
   base: process.env.WIKI_BASE || '/',
   lastUpdated: true,

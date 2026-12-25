@@ -2,7 +2,7 @@
   "name": "tf-trading-wiki",
   "private": true,
   "type": "module",
-  "description": "CL 的交易百科 · Markdown + VitePress 静态站（双链 / 反向链接 / 中文搜索）",
+  "description": "凯撒法典 · Markdown + VitePress 静态站（双链 / 中文搜索）",
   "scripts": {
     "codes": "node scripts/codes.mjs",
     "dev": "vitepress dev --port 5188",

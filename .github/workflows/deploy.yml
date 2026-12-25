@@ -1,6 +1,6 @@
 name: deploy-pages
 
-# CL 的交易百科 → GitHub Pages
+# 凯撒法典 → GitHub Pages
 # 触发：push 到 main（含手动执行）。站点地址：https://<user>.github.io/51_trading_wiki/
 on:
   push:
