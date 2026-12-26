@@ -26,7 +26,7 @@ export default withMermaid(defineConfig({
   themeConfig: {
     nav: [
       { text: '首页', link: '/' },
-      { text: '战略', link: '/战略交易/理论/交易核心' },
+      { text: '战略', link: '/战略交易/理论/交易宪法' },
       { text: '战役', link: '/战役交易/理论' },
       { text: '战术', link: '/战术交易/理论' },
       { text: '工具箱', link: '/交易百科编写示例/条目规范' },
@@ -39,8 +39,9 @@ export default withMermaid(defineConfig({
             text: '理论',
             collapsed: false,
             items: [
-              { text: '交易核心', link: '/战略交易/理论/交易核心' },
+              { text: '交易宪法', link: '/战略交易/理论/交易宪法' },
               { text: '苦行的意义', link: '/战略交易/理论/苦行的意义' },
+              { text: '跨频作战', link: '/战略交易/理论/跨频作战' },
             ],
           },
           {

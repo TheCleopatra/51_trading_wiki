@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: 凯撒法典
-  text: 宪法 · 战略 · 战役 · 战术
+  text: 战略 · 战役 · 战术
   tagline: 一概念一条目，正文用双链交叉引用；不设底部固定板块，需要时直接搜
   actions:
     - theme: brand
