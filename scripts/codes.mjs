@@ -46,7 +46,11 @@ for (const abs of walk(ROOT)) {
   const title = (fm[1].match(/^title:\s*(.+)$/m) || [])[1]?.trim()
   if (!title) continue
   const name = path.posix.basename(rel, '.md')
-  const prefix = GRAPH_PAGES.includes(name) ? 'GRAPH' : DOC_PAGES.includes(name) ? 'DOC' : 'PAGE'
+  const prefix = GRAPH_PAGES.includes(name)
+    ? 'GRAPH'
+    : DOC_PAGES.includes(name) || seg.includes('条令')
+      ? 'DOC'
+      : 'PAGE'
   const existing = (fm[1].match(/^wrc:\s*([A-Z]+)-(\d)(\d{2})\s*$/m) || [])
   const keep = existing[1] === prefix && Number(existing[2]) === layer ? Number(existing[3]) : null
   pages.push({ abs, rel, text, fm, title, layer, prefix, keep })

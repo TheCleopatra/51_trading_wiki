@@ -100,6 +100,18 @@
   height: auto;
 }
 
+/* 列表左缩进：一级与嵌套统一 2.25rem（VitePress 默认一级只有 1.25rem / 20px），
+   多级列表（含「数字 → 圆点」等混合嵌套）层级看着更分明 */
+.vp-doc ul,
+.vp-doc ol {
+  padding-left: 2.25rem;
+}
+
+.vp-doc li > ul,
+.vp-doc li > ol {
+  padding-left: 2.25rem;
+}
+
 /* 双链样式：已建条目 = 品牌色虚下划线；未建条目 = 红链 */
 .wikilink {
   text-decoration: none;
