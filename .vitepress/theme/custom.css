@@ -128,3 +128,35 @@
   border-bottom: 1px dashed currentColor;
   cursor: help;
 }
+
+/* 侧栏顶层板块（战略交易 / 战役交易 / 战术交易）：标题行最右侧的「展开 / 折叠全部」按钮。
+   顶层板块设为可折叠，但隐藏 VitePress 自带的小箭头，只用这个上下三角图标按钮 */
+.VPSidebarItem.level-0.collapsible > .item > .caret {
+  display: none;
+}
+
+.group-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vp-c-text-3);
+  cursor: pointer;
+  transition: color 0.25s, background-color 0.25s;
+}
+
+.group-toggle:hover {
+  color: var(--vp-c-brand-1);
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPSidebarItem.level-0.collapsed > .item > .group-toggle {
+  color: var(--vp-c-text-2);
+}

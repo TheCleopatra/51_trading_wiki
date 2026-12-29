@@ -35,12 +35,13 @@ export default withMermaid(defineConfig({
       { text: '首页', link: '/' },
       { text: '战略', link: '/战略交易/理论/交易宪法' },
       { text: '战役', link: '/战役交易/理论/务实的投机者' },
-      { text: '战术', link: '/战术交易/理论/辛勤的金融农工' },
+      { text: '战术', link: '/战术交易/理论/辛勤的赛博农工' },
       { text: '工具箱', link: '/交易百科编写示例/条目规范' },
     ],
     sidebar: [
       {
         text: '战略交易',
+        collapsed: false,
         items: [
           {
             text: '理论',
@@ -60,13 +61,21 @@ export default withMermaid(defineConfig({
             ],
           },
           { text: '工作', link: '/战略交易/工作' },
-          { text: '纪律', link: '/战略交易/纪律' },
+          {
+            text: '纪律',
+            collapsed: false,
+            items: [
+              { text: '战略预备仓', link: '/战略交易/纪律/战略预备仓' },
+              { text: '仓位管理表', link: '/战略交易/纪律/仓位管理表' },
+            ],
+          },
           { text: '速览', link: '/战略交易/速览' },
           { text: '历史', link: '/战略交易/历史' },
         ],
       },
       {
         text: '战役交易',
+        collapsed: false,
         items: [
           {
             text: '理论',
@@ -79,48 +88,59 @@ export default withMermaid(defineConfig({
             text: '条令',
             collapsed: false,
             items: [
-              { text: '三层金字塔', link: '/战役交易/条令/三层金字塔' },
-              { text: '三颗烟雾弹，一颗手榴弹', link: '/战役交易/条令/三颗烟雾弹一颗手榴弹' },
-              { text: '直叙表达', link: '/战役交易/条令/直叙表达' },
-              { text: '等待池触发', link: '/战役交易/条令/等待池触发' },
-              { text: '二次进入', link: '/战役交易/条令/二次进入' },
-              { text: '及时认错与反转', link: '/战役交易/条令/及时认错与反转' },
+              { text: '防御反击｜三层金字塔', link: '/战役交易/条令/防御反击-三层金字塔' },
+              { text: '潜行突击｜三烟一炸', link: '/战役交易/条令/潜行突击-三烟一炸' },
+              { text: '进攻｜三次同向加仓', link: '/战役交易/条令/进攻-三次同向加仓' },
+              { text: '伏击｜等待池触发', link: '/战役交易/条令/伏击-等待池触发' },
+              { text: '二次登陆｜重新执行计划', link: '/战役交易/条令/二次登陆-重新执行计划' },
+              { text: '撤退与易帜｜及时认错与反转', link: '/战役交易/条令/撤退与易帜-及时认错与反转' },
             ],
           },
           { text: '工作', link: '/战役交易/工作' },
-          { text: '纪律', link: '/战役交易/纪律' },
+          {
+            text: '纪律',
+            collapsed: false,
+            items: [
+              { text: '交易计划', link: '/战役交易/纪律/交易计划' },
+              { text: '剧本构想表', link: '/战役交易/纪律/剧本构想表' },
+            ],
+          },
           { text: '历史', link: '/战役交易/历史' },
         ],
       },
       {
         text: '战术交易',
+        collapsed: false,
         items: [
           {
             text: '理论',
             collapsed: false,
             items: [
-              { text: '辛勤的金融农工', link: '/战术交易/理论/辛勤的金融农工' },
-              { text: '文学式行情描述', link: '/战术交易/理论/文学式行情描述' },
-              { text: '心态描述', link: '/战术交易/理论/心态描述' },
+              { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
+              { text: '文笔行情', link: '/战术交易/理论/文笔行情' },
+              { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
             ],
           },
           { text: '条令', link: '/战术交易/条令' },
           { text: '工作', link: '/战术交易/工作' },
-          { text: '纪律', link: '/战术交易/纪律' },
+          {
+            text: '纪律',
+            collapsed: false,
+            items: [
+              { text: '每日待办', link: '/战术交易/纪律/每日待办' },
+              { text: '开单确认表', link: '/战术交易/纪律/开单确认表' },
+            ],
+          },
           { text: '历史', link: '/战术交易/历史' },
         ],
       },
       {
         text: '交易百科编写示例',
+        collapsed: true,
         items: [
           { text: '条目规范', link: '/交易百科编写示例/条目规范' },
-          { text: '编号体系', link: '/交易百科编写示例/编号体系' },
-          { text: '颜色标注', link: '/交易百科编写示例/颜色标注' },
           { text: '流程图示例', link: '/交易百科编写示例/流程图示例' },
           { text: '接入架构图', link: '/交易百科编写示例/接入架构图' },
-          { text: '示例：五度', link: '/交易百科编写示例/示例条目/五度' },
-          { text: '示例：二阶清算', link: '/交易百科编写示例/示例条目/二阶清算' },
-          { text: '示例：博弈与波动', link: '/交易百科编写示例/示例条目/博弈与波动' },
         ],
       },
     ],

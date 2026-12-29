@@ -5,7 +5,7 @@
  * ① 页面级资源码：写 frontmatter `wrc` + H1 下一行 `\| 百科资源码：<CODE>`
  *    PAGE-<层号><两位> 普通文章；GRAPH-<层号><两位> 图类文章（速览图/急救指南/抗疲劳）
  *    序列「已用码保持不变，新页取该前缀该层下一个空号」——插入文章不会挤动已有编号
- * ② 条目级码（CON/THEO/DOC/WORK/DIS/HIS）由作者写在条目标题里，脚本只做连续性校验
+ * ② 条目级码（CON/THEO/DOC/WORK/DISP/HIS）由作者写在条目标题里，脚本只做连续性校验
  *
  * 用法：`npm run codes`（幂等）
  */
@@ -19,7 +19,7 @@ const LAYER = { 战略交易: 1, 战役交易: 2, 战术交易: 3 }
 const GRAPH_PAGES = ['速览']
 const DOC_PAGES = ['战场急救', '抗疲劳']
 const SKIP_DIRS = ['node_modules', '.vitepress', '.git', 'public', 'scripts']
-const ITEM_PREFIX = ['CON', 'THEO', 'DOC', 'WORK', 'DIS', 'HIS']
+const ITEM_PREFIX = ['CON', 'THEO', 'DOC', 'WORK', 'DISP', 'HIS']
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -50,7 +50,9 @@ for (const abs of walk(ROOT)) {
     ? 'GRAPH'
     : DOC_PAGES.includes(name) || seg.includes('条令')
       ? 'DOC'
-      : 'PAGE'
+      : seg.includes('纪律')
+        ? 'DISP'
+        : 'PAGE'
   const existing = (fm[1].match(/^wrc:\s*([A-Z]+)-(\d)(\d{2})\s*$/m) || [])
   const keep = existing[1] === prefix && Number(existing[2]) === layer ? Number(existing[3]) : null
   pages.push({ abs, rel, text, fm, title, layer, prefix, keep })
