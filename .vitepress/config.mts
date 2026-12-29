@@ -39,13 +39,15 @@ export default withMermaid(defineConfig({
       { text: '工具箱', link: '/交易百科编写示例/条目规范' },
     ],
     sidebar: [
+      // 默认只展开一级：顶层板块（战略/战役/战术）展开，露出 理论/条令/工作/纪律/历史；
+      // 二级分组（理论、条令、纪律 里的具体文章）默认折叠。
       {
         text: '战略交易',
         collapsed: false,
         items: [
           {
             text: '理论',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '交易宪法', link: '/战略交易/理论/交易宪法' },
               { text: '苦行的意义', link: '/战略交易/理论/苦行的意义' },
@@ -54,7 +56,7 @@ export default withMermaid(defineConfig({
           },
           {
             text: '条令',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '战场急救', link: '/战略交易/条令/战场急救' },
               { text: '抗疲劳', link: '/战略交易/条令/抗疲劳' },
@@ -63,7 +65,7 @@ export default withMermaid(defineConfig({
           { text: '工作', link: '/战略交易/工作' },
           {
             text: '纪律',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '战略预备仓', link: '/战略交易/纪律/战略预备仓' },
               { text: '仓位管理表', link: '/战略交易/纪律/仓位管理表' },
@@ -79,14 +81,14 @@ export default withMermaid(defineConfig({
         items: [
           {
             text: '理论',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '务实的投机者', link: '/战役交易/理论/务实的投机者' },
             ],
           },
           {
             text: '条令',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '防御反击｜三层金字塔', link: '/战役交易/条令/防御反击-三层金字塔' },
               { text: '潜行突击｜三烟一炸', link: '/战役交易/条令/潜行突击-三烟一炸' },
@@ -99,7 +101,7 @@ export default withMermaid(defineConfig({
           { text: '工作', link: '/战役交易/工作' },
           {
             text: '纪律',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '交易计划', link: '/战役交易/纪律/交易计划' },
               { text: '剧本构想表', link: '/战役交易/纪律/剧本构想表' },
@@ -114,7 +116,7 @@ export default withMermaid(defineConfig({
         items: [
           {
             text: '理论',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
               { text: '文笔行情', link: '/战术交易/理论/文笔行情' },
@@ -125,7 +127,7 @@ export default withMermaid(defineConfig({
           { text: '工作', link: '/战术交易/工作' },
           {
             text: '纪律',
-            collapsed: false,
+            collapsed: true,
             items: [
               { text: '每日待办', link: '/战术交易/纪律/每日待办' },
               { text: '开单确认表', link: '/战术交易/纪律/开单确认表' },
