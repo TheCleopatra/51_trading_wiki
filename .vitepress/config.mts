@@ -50,9 +50,9 @@ export default withMermaid(defineConfig({
             collapsed: true,
             items: [
               { text: '交易宪法', link: '/战略交易/理论/交易宪法' },
-              { text: '牛熊的本质', link: '/战略交易/理论/牛熊的本质' },
               { text: '苦行的意义', link: '/战略交易/理论/苦行的意义' },
               { text: '跨频作战', link: '/战略交易/理论/跨频作战' },
+              { text: '牛熊的本质', link: '/战略交易/理论/牛熊的本质' },
               { text: '人性的光辉', link: '/战略交易/理论/人性的光辉' },
               { text: '缘起与因果', link: '/战略交易/理论/缘起与因果' },
             ],
@@ -124,6 +124,7 @@ export default withMermaid(defineConfig({
               { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
               { text: '文笔行情', link: '/战术交易/理论/文笔行情' },
               { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
+              { text: '信趋势不如信做市', link: '/战术交易/理论/信趋势不如信做市' },
             ],
           },
           { text: '条令', link: '/战术交易/条令' },
