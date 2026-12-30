@@ -87,6 +87,7 @@ export default withMermaid(defineConfig({
             collapsed: true,
             items: [
               { text: '务实的投机者', link: '/战役交易/理论/务实的投机者' },
+              { text: '文笔行情', link: '/战役交易/理论/文笔行情' },
             ],
           },
           {
@@ -122,12 +123,20 @@ export default withMermaid(defineConfig({
             collapsed: true,
             items: [
               { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
-              { text: '文笔行情', link: '/战术交易/理论/文笔行情' },
               { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
               { text: '信趋势不如信做市', link: '/战术交易/理论/信趋势不如信做市' },
+              { text: '日分三盘', link: '/战术交易/理论/日分三盘' },
             ],
           },
-          { text: '条令', link: '/战术交易/条令' },
+          {
+            text: '条令',
+            collapsed: true,
+            items: [
+              { text: '条令一', link: '/战术交易/条令/条令一' },
+              { text: '条令二', link: '/战术交易/条令/条令二' },
+              { text: '条令三', link: '/战术交易/条令/条令三' },
+            ],
+          },
           { text: '工作', link: '/战术交易/工作' },
           {
             text: '纪律',
