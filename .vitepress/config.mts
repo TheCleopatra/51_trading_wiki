@@ -126,13 +126,14 @@ export default withMermaid(defineConfig({
               { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
               { text: '信趋势不如信做市', link: '/战术交易/理论/信趋势不如信做市' },
               { text: '日分三盘', link: '/战术交易/理论/日分三盘' },
+              { text: '战术大全', link: '/战术交易/理论/战术大全' },
             ],
           },
           {
             text: '条令',
             collapsed: true,
             items: [
-              { text: '条令一', link: '/战术交易/条令/条令一' },
+              { text: '变态的过程', link: '/战术交易/条令/变态的过程' },
               { text: '条令二', link: '/战术交易/条令/条令二' },
               { text: '条令三', link: '/战术交易/条令/条令三' },
             ],
