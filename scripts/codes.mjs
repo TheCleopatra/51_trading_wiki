@@ -1,25 +1,31 @@
 /**
- * CL 交易系统 · 两级编号同步（支持三层目录）
+ * CL 交易系统 · 页面码同步（编号跟着侧栏走）
  *
- * 目录：<区>/<分类>/<文章>.md      区 = 战略交易|战役交易|战术交易（层号 1/2/3）
- * ① 页面级资源码：写 frontmatter `wrc` + H1 下一行 `\| 百科资源码：<CODE>`
- *    PAGE-<层号><两位> 普通文章；GRAPH-<层号><两位> 图类文章（速览图/急救指南/抗疲劳）
- *    序列「已用码保持不变，新页取该前缀该层下一个空号」——插入文章不会挤动已有编号
- * ② 条目级码（CON/THEO/DOC/WORK/DISP/HIS）由作者写在条目标题里，脚本只做连续性校验
+ * 规则（2026-12-29 起）：
+ * ① 只保留**页面级**编号：`PAGE / DOC / DISP / GRAPH` + `<层号><两位>`
+ *    层号 `1` 战略 / `2` 战役 / `3` 战术；前缀按形态分：
+ *    `PAGE` 普通文章（含 理论 / 工作 / 历史 / 单篇条令）、`DOC` 条令、`DISP` 纪律单条、`GRAPH` 速览图。
+ * ② 同一前缀、同一层内，**严格按 `.vitepress/config.mts` 侧栏里出现的先后顺序**从 01 连续编。
+ *    侧栏里挪一下顺序，重跑本脚本就会重新编号——编号永远等于「左侧从上往下第几篇」。
+ * ③ 不在侧栏里的页面排在最后，按路径排序接续，避免漏编。
+ * ④ **条目级编号（THEO）已取消**：一篇理论就是一篇文章，用页面码表达那篇的逻辑即可。
+ *    仍在用的 `WORK / DOC / DISP / HIS` 条目码只做连续性提示，不再自动分配。
  *
- * 用法：`npm run codes`（幂等）
+ * 输出：frontmatter `wrc` + H1 下一行 `> 百科资源码：<CODE>`（人不手写）
+ * 用法：`npm run codes`（幂等；编号有变化才写文件）
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const CONFIG = path.join(ROOT, '.vitepress', 'config.mts')
 
 const LAYER = { 战略交易: 1, 战役交易: 2, 战术交易: 3 }
 const GRAPH_PAGES = ['速览']
 const DOC_PAGES = ['战场急救', '抗疲劳']
 const SKIP_DIRS = ['node_modules', '.vitepress', '.git', 'public', 'scripts']
-const ITEM_PREFIX = ['CON', 'THEO', 'DOC', 'WORK', 'DISP', 'HIS']
+const ITEM_PREFIX = ['DOC', 'WORK', 'DISP', 'HIS']
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -33,6 +39,26 @@ function walk(dir, acc = []) {
   }
   return acc
 }
+
+/* 侧栏顺序：只取 sidebar 块里的 link，按出现顺序给序号 */
+function sidebarOrder() {
+  const text = fs.readFileSync(CONFIG, 'utf8')
+  const start = text.indexOf('sidebar:')
+  if (start < 0) return new Map()
+  const end = text.indexOf('outline:', start)
+  const block = text.slice(start, end < 0 ? undefined : end)
+  const order = new Map()
+  let n = 0
+  for (const m of block.matchAll(/link:\s*'(\/[^']*)'/g)) {
+    const key = m[1].replace(/^\//, '')
+    if (!key || order.has(key)) continue
+    order.set(key, n)
+    n += 1
+  }
+  return order
+}
+
+const order = sidebarOrder()
 
 const pages = []
 for (const abs of walk(ROOT)) {
@@ -53,37 +79,23 @@ for (const abs of walk(ROOT)) {
       : seg.includes('纪律')
         ? 'DISP'
         : 'PAGE'
-  const existing = (fm[1].match(/^wrc:\s*([A-Z]+)-(\d)(\d{2})\s*$/m) || [])
-  const keep = existing[1] === prefix && Number(existing[2]) === layer ? Number(existing[3]) : null
-  pages.push({ abs, rel, text, fm, title, layer, prefix, keep })
+  const key = rel.replace(/\.md$/, '')
+  pages.push({ abs, rel, text, fm, title, layer, prefix, rank: order.has(key) ? order.get(key) : Infinity })
 }
 
-/* 已占用号 */
-const used = new Map()
-for (const p of pages) {
-  if (p.keep === null) continue
-  const key = `${p.prefix}-${p.layer}`
-  if (!used.has(key)) used.set(key, new Set())
-  used.get(key).add(p.keep)
+/* 分桶后按侧栏顺序连续编号 */
+const buckets = new Map()
+const ordered = [...pages].sort((a, b) => (a.rank - b.rank) || a.rel.localeCompare(b.rel, 'zh'))
+for (const p of ordered) {
+  const k = `${p.prefix}-${p.layer}`
+  if (!buckets.has(k)) buckets.set(k, [])
+  buckets.get(k).push(p)
 }
-
-/* 新页按路径顺序取下一个空号 */
-let nextOrder = [...pages].sort((a, b) => a.rel.localeCompare(b.rel, 'zh'))
-for (const p of nextOrder) {
-  if (p.keep !== null) continue
-  const key = `${p.prefix}-${p.layer}`
-  if (!used.has(key)) used.set(key, new Set())
-  const set = used.get(key)
-  let n = 1
-  while (set.has(n)) n += 1
-  set.add(n)
-  p.assigned = n
-}
+for (const list of buckets.values()) list.forEach((p, i) => { p.num = i + 1 })
 
 let touched = 0
 for (const p of pages) {
-  const num = p.keep !== null ? p.keep : p.assigned
-  const code = `${p.prefix}-${p.layer}${String(num).padStart(2, '0')}`
+  const code = `${p.prefix}-${p.layer}${String(p.num).padStart(2, '0')}`
 
   let front = p.fm[1].replace(/^code:.*\n?/m, '')
   front = /^wrc:/m.test(front) ? front.replace(/^wrc:.*$/m, `wrc: ${code}`) : `${front.trimEnd()}\nwrc: ${code}`
@@ -119,9 +131,16 @@ for (const p of pages) {
     console.log('code', p.rel, '->', code)
   }
 }
+
+/* 打印当前映射（编号 = 侧栏从上往下第几篇，便于人工核对） */
+for (const list of [...buckets.values()]) {
+  for (const p of list) {
+    console.log(`[codes] ${p.prefix}-${p.layer}${String(p.num).padStart(2, '0')}  ${p.rel}`)
+  }
+}
 console.log(`[codes] 已同步 ${touched} 个页面`)
 
-/* 条目级连续性校验 */
+/* 条目码连续性提示（THEO 已取消，只查还在用的 WORK/DOC/DISP/HIS） */
 const found = new Map()
 for (const p of pages) {
   const hits = fs.readFileSync(p.abs, 'utf8').match(new RegExp(`\\b(${ITEM_PREFIX.join('|')})-([1-3])(\\d{2})\\b`, 'g')) || []

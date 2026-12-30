@@ -53,6 +53,8 @@ export default withMermaid(defineConfig({
               { text: '牛熊的本质', link: '/战略交易/理论/牛熊的本质' },
               { text: '苦行的意义', link: '/战略交易/理论/苦行的意义' },
               { text: '跨频作战', link: '/战略交易/理论/跨频作战' },
+              { text: '人性的光辉', link: '/战略交易/理论/人性的光辉' },
+              { text: '缘起与因果', link: '/战略交易/理论/缘起与因果' },
             ],
           },
           {
