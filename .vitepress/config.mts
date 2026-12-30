@@ -50,6 +50,7 @@ export default withMermaid(defineConfig({
             collapsed: true,
             items: [
               { text: '交易宪法', link: '/战略交易/理论/交易宪法' },
+              { text: '牛熊的本质', link: '/战略交易/理论/牛熊的本质' },
               { text: '苦行的意义', link: '/战略交易/理论/苦行的意义' },
               { text: '跨频作战', link: '/战略交易/理论/跨频作战' },
             ],
