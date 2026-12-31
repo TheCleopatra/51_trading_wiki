@@ -129,7 +129,6 @@ export default withMermaid(defineConfig({
             items: [
               { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
               { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
-              { text: '战术大全', link: '/战术交易/理论/战术大全' },
             ],
           },
           {
@@ -141,9 +140,10 @@ export default withMermaid(defineConfig({
             text: '条令',
             collapsed: true,
             items: [
-              { text: '紧急战场转移', link: '/战术交易/条令/紧急战场转移' },
-              { text: '条令二', link: '/战术交易/条令/条令二' },
-              { text: '条令三', link: '/战术交易/条令/条令三' },
+              { text: '战场转移', link: '/战术交易/条令/战场转移' },
+              { text: '添油增援', link: '/战术交易/条令/添油增援' },
+              { text: '拉锯作战', link: '/战术交易/条令/拉锯作战' },
+              { text: '空营后伏', link: '/战术交易/条令/空营后伏' },
             ],
           },
           { text: '工作', link: '/战术交易/工作' },
