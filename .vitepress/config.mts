@@ -91,6 +91,11 @@ export default withMermaid(defineConfig({
             ],
           },
           {
+            text: '武器',
+            collapsed: true,
+            items: [{ text: '风险标尺', link: '/战役交易/武器/风险标尺' }],
+          },
+          {
             text: '条令',
             collapsed: true,
             items: [
@@ -124,16 +129,19 @@ export default withMermaid(defineConfig({
             items: [
               { text: '辛勤的赛博农工', link: '/战术交易/理论/辛勤的赛博农工' },
               { text: '韭菜心情全鉴', link: '/战术交易/理论/韭菜心情全鉴' },
-              { text: '信趋势不如信做市', link: '/战术交易/理论/信趋势不如信做市' },
-              { text: '日分三盘', link: '/战术交易/理论/日分三盘' },
               { text: '战术大全', link: '/战术交易/理论/战术大全' },
             ],
+          },
+          {
+            text: '武器',
+            collapsed: true,
+            items: [{ text: '理性标尺', link: '/战术交易/武器/理性标尺' }],
           },
           {
             text: '条令',
             collapsed: true,
             items: [
-              { text: '变态的过程', link: '/战术交易/条令/变态的过程' },
+              { text: '紧急战场转移', link: '/战术交易/条令/紧急战场转移' },
               { text: '条令二', link: '/战术交易/条令/条令二' },
               { text: '条令三', link: '/战术交易/条令/条令三' },
             ],
