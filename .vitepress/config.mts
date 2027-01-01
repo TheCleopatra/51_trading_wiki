@@ -144,6 +144,7 @@ export default withMermaid(defineConfig({
               { text: '添油增援', link: '/战术交易/条令/添油增援' },
               { text: '拉锯作战', link: '/战术交易/条令/拉锯作战' },
               { text: '空营后伏', link: '/战术交易/条令/空营后伏' },
+              { text: '驻扎', link: '/战术交易/条令/驻扎' },
             ],
           },
           { text: '工作', link: '/战术交易/工作' },
